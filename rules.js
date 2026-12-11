@@ -5584,6 +5584,11 @@ function is_equivalent_unit(u1, u2) {
     // Treat armies from the same nation as equivalent, with exceptions for any unique armies, like MEF, GE11, & FR Orient
     if (unique_armies.includes(u1) || unique_armies.includes(u2))
         return false
+
+    // Armies are not equivalent if one has a failed entrenchment marker and the other doesn't
+    if (set_has(game.failed_entrench, u1) !== set_has(game.failed_entrench, u2))
+        return false
+
     return u1_data.nation === u2_data.nation
 }
 
